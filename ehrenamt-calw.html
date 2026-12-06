@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LIGHTWORKART Transfer</title>
+  <title>Ehrenamt Calw – LIGHTWORKART Transfer</title>
 
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-CQ1CJW2N8Y"></script>
@@ -18,11 +18,21 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html, body { min-height: 100%; }
+
     body {
       font-family: "Helvetica Neue", Arial, sans-serif;
-      background: #fff;
       color: #000;
+      /* Hintergrundbild mit hellem Schleier für optimale Lesbarkeit */
+      background-color: #e6dfd5;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.68)),
+        url("hintergrund-calw.jpg");
+      background-size: cover;
+      background-position: center top;
+      background-attachment: fixed;
     }
+
+    /* Header (identisch zur index.html) */
     header {
       background: #000;
       padding: 1.4rem 1rem;
@@ -42,42 +52,264 @@
       margin-left: .4rem;
       vertical-align: baseline;
     }
-    main {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 3rem 1.25rem 4rem;
-      display: flex;
-      flex-direction: column;
-      gap: 1.25rem;
-    }
-    .card {
+
+    /* Top-Navigation: Zurück-Dreieck + Ehrenamt-Logo-Kachel */
+    .top-nav {
+      max-width: 560px;
+      margin: 2.2rem auto 2.5rem;
+      padding: 0 1.25rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 112px;
-      padding: 1rem 1.5rem;
-      border: 2px solid #000;
-      border-radius: 22px;
-      background: #fff;
-      text-decoration: none;
+      gap: 1.25rem;
     }
-    .card img {
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: .5rem;
+      transition: transform .15s ease;
+    }
+    .back-btn:hover {
+      transform: translateX(-3px);
+    }
+    .back-triangle {
+      width: 0;
+      height: 0;
+      border-top: 18px solid transparent;
+      border-bottom: 18px solid transparent;
+      border-right: 26px solid #000;
+    }
+    .logo-card {
+      flex: 1;
+      max-width: 390px;
+      height: 96px;
+      background: #fff;
+      border: 1.5px solid #000;
+      border-radius: 16px;
+      padding: .85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .logo-card img {
       max-width: 100%;
       max-height: 100%;
       object-fit: contain;
     }
-    .card.round img {
-      height: 100%;
-      width: auto;
-      border-radius: 50%;
+
+    /* Hauptbereich für versetzte Content-Blöcke */
+    .content-wrapper {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 2.25rem;
     }
-    .card:focus-visible { outline: 3px solid #e8842c; outline-offset: 3px; }
+
+    /* Grüne Info-Boxen (versetzt nach links und rechts) */
+    .green-box {
+      background: rgba(0, 146, 91, 0.90);
+      color: #fff;
+      width: 90%;
+      max-width: 650px;
+      padding: 2.1rem 2.25rem 2.25rem 18%;
+      line-height: 1.5;
+      font-size: .95rem;
+    }
+    .green-box.align-left {
+      align-self: flex-start;
+      border-radius: 0 16px 16px 0;
+    }
+    .green-box.align-right {
+      align-self: flex-end;
+      border-radius: 16px 0 0 16px;
+      padding-left: 2.5rem;
+      padding-right: 12%;
+    }
+
+    .green-box h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: .85rem;
+    }
+    .green-box .subtitle {
+      font-style: italic;
+      font-size: .95rem;
+      margin-bottom: 1.1rem;
+      opacity: .95;
+    }
+    .green-box p {
+      margin-bottom: 1rem;
+    }
+    .green-box p:last-child {
+      margin-bottom: 0;
+    }
+    .green-box strong {
+      font-weight: 700;
+    }
+    .green-box ul {
+      margin: .75rem 0 1.1rem 1.2rem;
+    }
+    .green-box li {
+      margin-bottom: .35rem;
+    }
+
+    /* Box 4 mit kleinem Kreis-Badge links neben dem Text */
+    .box-with-badge {
+      position: relative;
+    }
+    .side-badge {
+      position: absolute;
+      left: 4.5%;
+      top: 52%;
+      transform: translateY(-50%);
+      width: 58px;
+      height: 58px;
+      border: 1.5px solid rgba(255, 255, 255, 0.85);
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+    }
+    .side-badge img {
+      width: 100%;
+      height: auto;
+      filter: brightness(0) invert(1);
+    }
+
+    /* Social Media LINKS Sektion */
+    .links-section {
+      width: 90%;
+      max-width: 650px;
+      align-self: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.4rem;
+      padding: .25rem 1rem;
+    }
+    .links-label {
+      background: #fff;
+      color: #000;
+      font-weight: 700;
+      font-size: .95rem;
+      letter-spacing: .04em;
+      padding: .65rem 1.75rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+      white-space: nowrap;
+    }
+    .social-stack {
+      display: flex;
+      flex-direction: column;
+      gap: .85rem;
+      width: 100%;
+      max-width: 380px;
+    }
+    .social-btn {
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      background: #004c97;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      padding: .75rem 1.5rem;
+      border-radius: 12px;
+      transition: background .15s ease, transform .15s ease;
+    }
+    .social-btn:hover {
+      background: #003b77;
+      transform: translateY(-1px);
+    }
+    .social-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .icon-ig {
+      background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+    }
+    .icon-yt {
+      background: #ff0000;
+    }
+
+    /* Footer mit Förderhinweis */
     footer {
+      max-width: 680px;
+      margin: 3rem auto 0;
+      padding: 0 1.25rem 2.5rem;
+      color: #000;
+    }
+    .funding-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-bottom: 2.2rem;
+      font-size: .72rem;
+      line-height: 1.35;
+    }
+    .funding-prefix {
+      text-align: right;
+      font-weight: 500;
+    }
+    .funding-logo img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+    .funding-note {
+      max-width: 230px;
+      font-size: .68rem;
+      line-height: 1.3;
+    }
+    .legal-links {
       text-align: center;
       font-size: .8rem;
-      padding: 0 1rem 2rem;
     }
-    footer a { color: #000; margin: 0 .6rem; }
+    .legal-links a {
+      color: #000;
+      margin: 0 .75rem;
+      text-decoration: underline;
+    }
+
+    /* Responsive Anpassung für schmale Smartphones */
+    @media (max-width: 600px) {
+      .green-box {
+        width: 94%;
+        padding: 1.65rem 1.4rem;
+      }
+      .green-box.align-right {
+        padding: 1.65rem 1.4rem;
+      }
+      .side-badge {
+        display: none;
+      }
+      .links-section {
+        flex-direction: column;
+        align-items: stretch;
+        width: 90%;
+      }
+      .links-label {
+        align-self: flex-start;
+      }
+      .social-stack {
+        max-width: 100%;
+      }
+    }
   </style>
 </head>
 <body>
@@ -86,36 +318,132 @@
     <div class="brand">LIGHTWORK<span class="art">ART</span><small>TRANSFER</small></div>
   </header>
 
-  <main>
-    <!-- 1. Jugendforschungszentrum -->
-    <a class="card" href="jfz.html">
-      <img src="logo-jfz-600x214.png" alt="Jugend Forschungs Zentrum Schwarzwald-Schönbuch e.V.">
+  <!-- Zurück-Navigation & Logo-Kachel -->
+  <div class="top-nav">
+    <a class="back-btn" href="index.html" aria-label="Zurück zur Übersicht">
+      <span class="back-triangle"></span>
     </a>
-
-    <!-- 2. Kreisfeuerwehrverband Calw -->
-    <div class="card">
-      <img src="logo-vorlage.svg" alt="Kreisfeuerwehrverband Calw">
-    </div>
-
-    <!-- 3. Ehrenamt Calw (Neu hinzugefügt) -->
-    <a class="card" href="ehrenamt-calw.html">
+    <div class="logo-card">
       <img src="Element 5@1000x.png" alt="Ehrenamt Calw">
-    </a>
+    </div>
+  </div>
 
-    <!-- 4. LIGHTWORKART -->
-    <a class="card round" href="https://lightworkart.de" target="_blank" rel="noopener">
-      <img src="260818_Lightworkart_Logo_Kreis.png" alt="LIGHTWORKART">
-    </a>
+  <main class="content-wrapper">
 
-    <!-- 5. Hi-Frame Design Studio -->
-    <a class="card" href="https://www.hi-frame-design.de" target="_blank" rel="noopener">
-      <img src="260408_HF_Design_Logo.png" alt="Hi Frame Design Studio">
-    </a>
+    <!-- Block 1: Links angedockt -->
+    <section class="green-box align-left">
+      <h2>Menschen bewegen Menschen.</h2>
+      <p class="subtitle">Geschichten aus dem Ehrenamt im Landkreis Calw</p>
+      <p>
+        Viele Menschen im Landkreis Calw engagieren sich regelmäßig für andere. Sie trainieren Kinder und
+        Jugendliche, organisieren Feste, begleiten ältere Menschen, unterstützen Menschen mit Behinderung,
+        retten Leben, vermitteln Kultur und übernehmen Verantwortung in Vereinen und Initiativen.
+      </p>
+      <p>
+        Sie sind ein wichtiger Teil dessen, was unsere Gemeinschaft ausmacht.
+      </p>
+      <p>
+        <strong>Wenn Menschen sich engagieren, entsteht Zusammenhalt.</strong>
+      </p>
+    </section>
+
+    <!-- Social Media Links -->
+    <section class="links-section" aria-label="Social Media Links">
+      <div class="links-label">LINKS</div>
+      <div class="social-stack">
+        <a class="social-btn" href="https://www.instagram.com/landkreiscalw/" target="_blank" rel="noopener">
+          <span class="social-icon icon-ig" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </span>
+          <span>Instagram</span>
+        </a>
+
+        <a class="social-btn" href="https://www.youtube.com/@LandkreisCalw" target="_blank" rel="noopener">
+          <span class="social-icon icon-yt" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff">
+              <polygon points="8,5 19,12 8,19"></polygon>
+            </svg>
+          </span>
+          <span>YouTube</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Block 2: Rechts angedockt -->
+    <section class="green-box align-right">
+      <h2>Warum wir diese Geschichten erzählen</h2>
+      <p>
+        Das Ehrenamt wirkt weit über die eigentliche Aufgabe hinaus. Es bringt Menschen zusammen, stärkt das
+        Miteinander und macht unseren Landkreis lebenswert. Viele dieser Geschichten bleiben jedoch ungesehen. Und
+        genau das möchten wir ändern.
+      </p>
+      <p>
+        Mit unserer Kampagne geben wir den Menschen hinter dem Ehrenamt eine Bühne. Damit zeigen wir, was durch
+        ihr Engagement möglich wird.
+      </p>
+    </section>
+
+    <!-- Block 3: Links angedockt -->
+    <section class="green-box align-left">
+      <h2>Ein Blick hinter die Kulissen</h2>
+      <p>
+        Wir begleiten engagierte Menschen, Vereine und Initiativen mit der Kamera und dokumentieren Projekte im
+        Landkreis.
+      </p>
+      <p>
+        Dabei interessieren uns vor allem die Geschichten hinter dem Engagement:
+      </p>
+      <ul>
+        <li>Was bewegt Menschen, sich einzubringen?</li>
+        <li>Was gibt ihnen das Ehrenamt zurück?</li>
+        <li>Und was entsteht, wenn Menschen Verantwortung übernehmen?</li>
+      </ul>
+      <p>
+        So entsteht ein lebendiges Porträt des Ehrenamts im Landkreis Calw.
+      </p>
+    </section>
+
+    <!-- Block 4: Links angedockt mit Kreis-Icon -->
+    <section class="green-box align-left box-with-badge">
+      <div class="side-badge" aria-hidden="true">
+        <img src="Element 5@1000x.png" alt="">
+      </div>
+      <h2>Folgen heißt unterstützen</h2>
+      <p>
+        Alle Filme, Reportagen und Einblicke veröffentlichen wir auf den Social-Media-Kanälen des Landkreises Calw.
+        Zeigen Sie Wertschätzung für die Menschen, die sich einbringen, und helfen Sie dabei, ihre Geschichten
+        weiterzutragen.
+      </p>
+      <p>
+        Folgen Sie uns. Teilen Sie unsere Beiträge. Und helfen Sie mit, dass aus dem Engagement Inspiration für
+        andere wird.
+      </p>
+      <p>
+        Danke, dass Sie das Ehrenamt im Landkreis Calw unterstützen.
+      </p>
+    </section>
+
   </main>
 
   <footer>
-    <a href="https://lightworkart.de/impressum/" target="_blank" rel="noopener">Impressum</a>
-    <a href="https://lightworkart.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
+    <div class="funding-row">
+      <div class="funding-prefix">Gefördert<br>durch</div>
+      <div class="funding-logo">
+        <img src="logo-bw-ministerium.png" alt="Baden-Württemberg – Ministerium für Soziales, Arbeit und Gesundheit">
+      </div>
+      <div class="funding-note">
+        Finanziert aus Landesmitteln, die der Landtag von Baden-Württemberg beschlossen hat.
+      </div>
+    </div>
+
+    <div class="legal-links">
+      <a href="https://lightworkart.de/impressum/" target="_blank" rel="noopener">Impressum</a>
+      <a href="https://lightworkart.de/datenschutz/" target="_blank" rel="noopener">Datenschutz</a>
+    </div>
   </footer>
 
 </body>
