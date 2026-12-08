@@ -101,25 +101,26 @@
       object-fit: contain;
     }
 
-    /* Hauptbereich */
+    /* Gemeinsames Raster für alle Inhaltsblöcke */
     .content-wrapper {
       width: 100%;
-      max-width: 780px;
+      max-width: 620px;
       margin: 0 auto;
-      padding: 0 1.5rem;
+      padding: 0 1rem;
       display: flex;
       flex-direction: column;
       gap: 2.25rem;
     }
 
-    /* Grüne Info-Boxen mit Transparenz und begrenzter Breite */
+    /* Grüne Info-Boxen mit Transparenz und sauberer Rasterbreite */
     .green-box {
       background: rgba(0, 146, 91, 0.88);
       color: #fff;
       line-height: 1.52;
       font-size: .96rem;
-      width: min(100%, 620px);
-      padding: 2rem 2.25rem;
+      width: 100%;
+      max-width: 560px;
+      padding: 2rem 2.2rem;
       border-radius: 18px;
     }
 
@@ -186,43 +187,39 @@
       min-width: 0;
     }
 
-    /* Social Media FOLGEN SIE UNS! Sektion */
+    /* Social Media FOLGEN SIE UNS! Sektion bündig im Raster */
     .links-section {
       width: 100%;
-      max-width: 620px;
-      margin: 0 auto;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 1.35rem;
-      padding: .25rem 0;
+      justify-content: space-between;
+      gap: 1.25rem;
     }
     .follow-arrow-wrap {
       position: relative;
-      width: 124px;
-      height: 98px;
+      width: 132px;
+      height: 116px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
     }
     .follow-arrow-svg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
-      overflow: visible;
     }
     .follow-arrow-text {
       position: relative;
       z-index: 1;
       color: #fff;
       font-weight: 700;
-      font-size: .84rem;
-      line-height: 1.22;
+      font-size: .82rem;
+      line-height: 1.25;
       letter-spacing: .04em;
-      text-align: center;
-      padding-right: 14px;
+      text-align: left;
+      padding-left: 14px;
     }
 
     .social-stack {
@@ -230,7 +227,7 @@
       flex-direction: column;
       gap: .85rem;
       width: 100%;
-      max-width: 380px;
+      max-width: 400px;
     }
     .social-btn {
       display: flex;
@@ -297,11 +294,9 @@
 
     /* Responsive Anpassung für Tablets & Smartphones */
     @media (max-width: 768px) {
-      .content-wrapper {
-        padding: 0 1rem;
-      }
       .green-box.align-left,
       .green-box.align-right {
+        max-width: 100%;
         width: 100%;
         align-self: stretch;
         padding: 1.75rem 1.5rem;
@@ -361,13 +356,10 @@
     <!-- Social Media Links -->
     <section class="links-section" aria-label="Folgen Sie uns auf Social Media">
       <div class="follow-arrow-wrap">
-        <svg class="follow-arrow-svg" viewBox="0 0 124 98" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <svg class="follow-arrow-svg" viewBox="0 0 132 116" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path
-            d="M12 6 H84 C88 6 91 8 93 11 L118 44 C120.5 47.3 120.5 50.7 118 54 L93 87 C91 90 88 92 84 92 H12 C6.5 92 2 87.5 2 82 V16 C2 10.5 6.5 6 12 6 Z"
+            d="M 18 6 L 116 50 C 123 53.2 123 62.8 116 66 L 18 110 C 9.5 113.8 2 107.7 2 98.5 L 2 17.5 C 2 8.3 9.5 2.2 18 6 Z"
             fill="rgba(0, 146, 91, 0.88)"
-            stroke="rgba(255, 255, 255, 0.35)"
-            stroke-width="1.5"
-            stroke-linejoin="round"
           />
         </svg>
         <div class="follow-arrow-text">
