@@ -101,7 +101,7 @@
       object-fit: contain;
     }
 
-    /* Hauptbereich: zentriert mit begrenzter Breite, damit grüne Boxen nicht zu weit gezogen werden */
+    /* Hauptbereich */
     .content-wrapper {
       width: 100%;
       max-width: 780px;
@@ -112,7 +112,7 @@
       gap: 2.25rem;
     }
 
-    /* Grüne Info-Boxen */
+    /* Grüne Info-Boxen mit Transparenz und begrenzter Breite */
     .green-box {
       background: rgba(0, 146, 91, 0.88);
       color: #fff;
@@ -120,18 +120,15 @@
       font-size: .96rem;
       width: min(100%, 620px);
       padding: 2rem 2.25rem;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
     }
 
-    /* Leicht versetzt links / rechts innerhalb des Containers statt bis an den Browserrand */
     .green-box.align-left {
       align-self: flex-start;
-      border-radius: 18px;
     }
 
     .green-box.align-right {
       align-self: flex-end;
-      border-radius: 18px;
     }
 
     .green-box h2 {
@@ -162,7 +159,7 @@
       margin-bottom: .35rem;
     }
 
-    /* Box 4 mit kleinem Kreis-Badge links neben dem Text */
+    /* Box 4 mit einem einzigen Kreis-Badge links neben dem Text */
     .box-with-badge {
       display: flex;
       align-items: center;
@@ -178,7 +175,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 9px;
+      padding: 11px;
     }
     .side-badge svg {
       width: 100%;
@@ -197,22 +194,37 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 1.5rem;
+      gap: 1.35rem;
       padding: .25rem 0;
     }
-    .follow-arrow-badge {
-      background: rgba(0, 146, 91, 0.92);
+    .follow-arrow-wrap {
+      position: relative;
+      width: 124px;
+      height: 98px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .follow-arrow-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+    }
+    .follow-arrow-text {
+      position: relative;
+      z-index: 1;
       color: #fff;
       font-weight: 700;
-      font-size: .88rem;
-      line-height: 1.25;
+      font-size: .84rem;
+      line-height: 1.22;
       letter-spacing: .04em;
       text-align: center;
-      padding: 1.35rem 2.1rem 1.35rem 1.15rem;
-      clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 50%, calc(100% - 34px) 100%, 0 100%);
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      padding-right: 14px;
     }
+
     .social-stack {
       display: flex;
       flex-direction: column;
@@ -302,13 +314,8 @@
     @media (max-width: 560px) {
       .links-section {
         flex-direction: column;
-        align-items: stretch;
+        align-items: flex-start;
         gap: 1rem;
-      }
-      .follow-arrow-badge {
-        align-self: flex-start;
-        text-align: left;
-        padding: 1rem 2rem 1rem 1.1rem;
       }
       .social-stack {
         max-width: 100%;
@@ -353,9 +360,21 @@
 
     <!-- Social Media Links -->
     <section class="links-section" aria-label="Folgen Sie uns auf Social Media">
-      <div class="follow-arrow-badge">
-        FOLGEN<br>SIE UNS!
+      <div class="follow-arrow-wrap">
+        <svg class="follow-arrow-svg" viewBox="0 0 124 98" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path
+            d="M12 6 H84 C88 6 91 8 93 11 L118 44 C120.5 47.3 120.5 50.7 118 54 L93 87 C91 90 88 92 84 92 H12 C6.5 92 2 87.5 2 82 V16 C2 10.5 6.5 6 12 6 Z"
+            fill="rgba(0, 146, 91, 0.88)"
+            stroke="rgba(255, 255, 255, 0.35)"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+        </svg>
+        <div class="follow-arrow-text">
+          FOLGEN<br>SIE UNS!
+        </div>
       </div>
+
       <div class="social-stack">
         <a class="social-btn" href="https://www.instagram.com/landkreis_calw/" target="_blank" rel="noopener">
           <span class="social-icon icon-ig" aria-hidden="true">
@@ -413,17 +432,15 @@
       </p>
     </section>
 
-    <!-- Block 4 mit Kreis-Icon -->
+    <!-- Block 4 mit nur einem Kreis-Badge -->
     <section class="green-box align-left box-with-badge">
       <div class="side-badge" aria-hidden="true">
-        <svg viewBox="0 0 120 120" width="72" height="72" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="60" cy="60" r="54" fill="rgba(255, 255, 255, 0.14)" stroke="#ffffff" stroke-width="3" />
-          <circle cx="60" cy="60" r="34" stroke="#ffffff" stroke-width="3.5" />
-          <line x1="34" y1="51" x2="43" y2="54" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
-          <line x1="33" y1="61" x2="42" y2="61" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
-          <line x1="35" y1="71" x2="43" y2="67" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" />
-          <path d="M 38 76 L 51 67 L 54 69 C 56 66 57 61 57 48 C 57 45 61 45 61 48 L 61 62 C 61 68 58 73 53 76" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
-          <path d="M 82 76 L 69 67 L 66 69 C 64 66 63 61 63 48 C 63 45 59 45 59 48 L 59 62 C 59 68 62 73 67 76" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+        <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <line x1="20" y1="30" x2="31" y2="35" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+          <line x1="17" y1="45" x2="29" y2="45" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+          <line x1="20" y1="60" x2="31" y2="55" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+          <path d="M 25 74 L 46 57 L 50 61 C 53 57 55 50 55 32 C 55 28 60 28 60 32 L 60 54 C 60 63 55 70 48 74" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+          <path d="M 85 74 L 64 57 L 60 61 C 57 57 55 50 55 32 C 55 28 50 28 50 32 L 50 54 C 50 63 55 70 62 74" stroke="#ffffff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
       </div>
       <div class="badge-content">
@@ -458,4 +475,3 @@
 
 </body>
 </html>
-```[cite: 1, 2]
