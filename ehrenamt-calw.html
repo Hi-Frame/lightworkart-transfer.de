@@ -59,7 +59,7 @@
     .top-nav {
       max-width: 560px;
       margin: 2.2rem auto 2.5rem;
-      padding: 0 1.25rem;
+      padding: 0 1rem;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -101,10 +101,10 @@
       object-fit: contain;
     }
 
-    /* Gemeinsames Raster für alle Inhaltsblöcke */
+    /* Ein gemeinsames Raster für alle Elemente (560px Breite) */
     .content-wrapper {
       width: 100%;
-      max-width: 620px;
+      max-width: 560px;
       margin: 0 auto;
       padding: 0 1rem;
       display: flex;
@@ -112,24 +112,15 @@
       gap: 2.25rem;
     }
 
-    /* Grüne Info-Boxen mit Transparenz und sauberer Rasterbreite */
+    /* Grüne Info-Boxen mit Transparenz */
     .green-box {
       background: rgba(0, 146, 91, 0.88);
       color: #fff;
       line-height: 1.52;
       font-size: .96rem;
       width: 100%;
-      max-width: 560px;
       padding: 2rem 2.2rem;
       border-radius: 18px;
-    }
-
-    .green-box.align-left {
-      align-self: flex-start;
-    }
-
-    .green-box.align-right {
-      align-self: flex-end;
     }
 
     .green-box h2 {
@@ -187,7 +178,7 @@
       min-width: 0;
     }
 
-    /* Social Media FOLGEN SIE UNS! Sektion bündig im Raster */
+    /* Social Media FOLGEN SIE UNS! exakt bündig links & rechts im Raster */
     .links-section {
       width: 100%;
       display: flex;
@@ -223,11 +214,11 @@
     }
 
     .social-stack {
+      flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: .85rem;
-      width: 100%;
-      max-width: 400px;
     }
     .social-btn {
       display: flex;
@@ -294,11 +285,7 @@
 
     /* Responsive Anpassung für Tablets & Smartphones */
     @media (max-width: 768px) {
-      .green-box.align-left,
-      .green-box.align-right {
-        max-width: 100%;
-        width: 100%;
-        align-self: stretch;
+      .green-box {
         padding: 1.75rem 1.5rem;
       }
       .side-badge {
@@ -309,11 +296,11 @@
     @media (max-width: 560px) {
       .links-section {
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 1rem;
       }
-      .social-stack {
-        max-width: 100%;
+      .follow-arrow-wrap {
+        align-self: flex-start;
       }
     }
   </style>
@@ -337,7 +324,7 @@
   <main class="content-wrapper">
 
     <!-- Block 1 -->
-    <section class="green-box align-left">
+    <section class="green-box">
       <h2>Menschen bewegen Menschen.</h2>
       <p class="subtitle">Geschichten aus dem Ehrenamt im Landkreis Calw</p>
       <p>
@@ -391,7 +378,7 @@
     </section>
 
     <!-- Block 2 -->
-    <section class="green-box align-right">
+    <section class="green-box">
       <h2>Warum wir diese Geschichten erzählen</h2>
       <p>
         Das Ehrenamt wirkt weit über die eigentliche Aufgabe hinaus. Es bringt Menschen zusammen, stärkt das
@@ -405,7 +392,7 @@
     </section>
 
     <!-- Block 3 -->
-    <section class="green-box align-left">
+    <section class="green-box">
       <h2>Ein Blick hinter die Kulissen</h2>
       <p>
         Wir begleiten engagierte Menschen, Vereine und Initiativen mit der Kamera und dokumentieren Projekte im
@@ -425,7 +412,7 @@
     </section>
 
     <!-- Block 4 mit nur einem Kreis-Badge -->
-    <section class="green-box align-left box-with-badge">
+    <section class="green-box box-with-badge">
       <div class="side-badge" aria-hidden="true">
         <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
           <line x1="20" y1="30" x2="31" y2="35" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
@@ -467,3 +454,6 @@
 
 </body>
 </html>
+```[cite: 2, 5]
+
+Jetzt schließen alle grünen Felder links und rechts exakt auf derselben Linie ab wie das „Folgen Sie uns!“-Dreieck und die blauen Social-Media-Buttons darüber[cite: 5].
